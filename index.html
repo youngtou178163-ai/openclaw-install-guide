@@ -257,6 +257,110 @@
             margin-top: 20px;
         }
         
+        /* 打赏赞助部分 */
+        .donation-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .donation-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 3px solid #ff6b6b;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .donation-content {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .donation-method {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            width: 320px;
+            text-align: center;
+            border: 2px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+        
+        .donation-method:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+        
+        .donation-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .donation-method h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .donation-method p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .qrcode-container {
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .qrcode-container img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .qrcode-hint {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .donate-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            font-weight: bold;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        
+        .donate-btn:hover {
+            transform: scale(1.05);
+            text-decoration: none;
+            color: white;
+        }
+        
         .footer {
             text-align: center;
             margin-top: 50px;
@@ -283,6 +387,16 @@
             .header h1 {
                 font-size: 2.2rem;
             }
+            
+            .donation-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .donation-method {
+                width: 100%;
+                max-width: 350px;
+            }
         }
     </style>
 </head>
@@ -299,9 +413,9 @@
             <p>在开始安装之前，你需要了解如何打开和使用终端（命令行工具）。</p>
             
             <div class="terminal-tabs">
-                <div class="terminal-tab active" onclick="showTerminalTab('windows-terminal')">Windows 终端</div>
-                <div class="terminal-tab" onclick="showTerminalTab('mac-terminal')">macOS 终端</div>
-                <div class="terminal-tab" onclick="showTerminalTab('linux-terminal')">Linux 终端</div>
+                <div class="terminal-tab active" data-tab="windows-terminal">Windows 终端</div>
+                <div class="terminal-tab" data-tab="mac-terminal">macOS 终端</div>
+                <div class="terminal-tab" data-tab="linux-terminal">Linux 终端</div>
             </div>
             
             <!-- Windows 终端教学 -->
@@ -415,25 +529,25 @@
         
         <!-- 系统选择 -->
         <div class="system-selection">
-            <div class="system-card windows" onclick="showInstructions('windows')">
+            <div class="system-card windows" data-system="windows">
                 <div class="system-icon">🪟</div>
                 <h2>Windows 系统</h2>
                 <p>适用于 Windows 10/11 用户</p>
-                <button class="select-btn">选择 Windows</button>
+                <button class="select-btn" data-system="windows">选择 Windows</button>
             </div>
             
-            <div class="system-card mac" onclick="showInstructions('mac')">
+            <div class="system-card mac" data-system="mac">
                 <div class="system-icon">🍎</div>
                 <h2>macOS 系统</h2>
                 <p>适用于 macOS 用户</p>
-                <button class="select-btn">选择 macOS</button>
+                <button class="select-btn" data-system="mac">选择 macOS</button>
             </div>
             
-            <div class="system-card linux" onclick="showInstructions('linux')">
+            <div class="system-card linux" data-system="linux">
                 <div class="system-icon">🐧</div>
                 <h2>Linux 系统</h2>
                 <p>适用于 Ubuntu/CentOS 等</p>
-                <button class="select-btn">选择 Linux</button>
+                <button class="select-btn" data-system="linux">选择 Linux</button>
             </div>
         </div>
         
@@ -479,4 +593,721 @@
             
             <div class="step">
                 <h3>步骤 3：验证安装</h3>
-                <p>检查 OpenClaw 是否安装成功
+                <p>检查 OpenClaw 是否安装成功：</p>
+                <div class="code-block">
+                    # 运行以下命令：<br>
+                    openclaw --version<br>
+                    openclaw --help
+                </div>
+                <p>如果看到版本信息和帮助文档，说明安装成功！</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 4：启动 OpenClaw</h3>
+                <p>启动 OpenClaw Gateway：</p>
+                <div class="code-block">
+                    # 启动服务：<br>
+                    openclaw gateway start<br><br>
+                    # 检查状态：<br>
+                    openclaw gateway status
+                </div>
+                <p>服务启动后，可以在浏览器中访问：http://localhost:3000</p>
+            </div>
+            
+            <!-- DeepSeek接入教学 -->
+            <div class="step">
+                <h3>步骤 5：接入 DeepSeek AI 引擎（重要！）</h3>
+                <p>安装完成后，需要配置AI模型才能使用：</p>
+                
+                <div class="code-block">
+                    # 1. 注册 DeepSeek 账号<br>
+                    访问：https://platform.deepseek.com<br>
+                    点击"Sign up"注册，使用邮箱或手机号
+                </div>
+                
+                <div class="code-block">
+                    # 2. 获取 API Key<br>
+                    登录后，进入"API Keys"页面<br>
+                    点击"Create new API Key"<br>
+                    复制生成的密钥（类似：sk-xxxxxxxxxxxxxxxx）
+                </div>
+                
+                <div class="code-block">
+                    # 3. 配置 OpenClaw 使用 DeepSeek<br>
+                    # 编辑 OpenClaw 配置文件：<br>
+                    notepad ~/.openclaw/openclaw.json
+                </div>
+                
+                <div class="code-block">
+                    # 4. 在配置文件中添加以下内容：<br>
+                    {<br>
+                      "models": {<br>
+                        "default": "deepseek/deepseek-chat",<br>
+                        "providers": {<br>
+                          "deepseek": {<br>
+                            "apiKey": "你的API Key",<br>
+                            "baseURL": "https://api.deepseek.com"<br>
+                          }<br>
+                        }<br>
+                      }<br>
+                    }
+                </div>
+                
+                <div class="code-block">
+                    # 5. 重启 OpenClaw 服务<br>
+                    openclaw gateway restart
+                </div>
+                
+                <div class="code-block">
+                    # 6. 测试 AI 功能<br>
+                    访问：http://localhost:3000<br>
+                    开始与 OpenClaw 对话！
+                </div>
+                
+                <div class="permission-note">
+                    <h4>💡 DeepSeek 优势：</h4>
+                    <p>• 完全免费：每月有免费额度</p>
+                    <p>• 中文优秀：对中文支持非常好</p>
+                    <p>• 性能强大：128K上下文，推理能力强</p>
+                    <p>• 国内可用：无需VPN，访问稳定</p>
+                </div>
+            </div>
+            
+            <button class="back-btn" data-action="back">返回选择系统</button>
+        </div>
+        
+        <!-- macOS 安装指南 -->
+        <div id="mac-instructions" class="instructions">
+            <h2>macOS 系统安装指南</h2>
+            
+            <div class="step">
+                <h3>步骤 1：安装 Homebrew（推荐）</h3>
+                <p>Homebrew 是 macOS 的包管理器，让安装更简单：</p>
+                <div class="code-block">
+                    # 打开终端（Terminal）<br>
+                    # 安装 Homebrew：<br>
+                    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+                </div>
+                <p>按照提示完成安装。如果要求输入密码，输入你的开机密码。</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 2：安装 Node.js</h3>
+                <p>使用 Homebrew 安装 Node.js：</p>
+                <div class="code-block">
+                    # 安装 Node.js：<br>
+                    brew install node<br><br>
+                    # 验证安装：<br>
+                    node --version<br>
+                    npm --version
+                </div>
+                <p>应该显示类似：v18.17.0 和 9.6.7</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 3：安装 OpenClaw</h3>
+                <p>使用 npm 全局安装 OpenClaw：</p>
+                <div class="code-block">
+                    # 在终端中运行：<br>
+                    npm install -g openclaw
+                </div>
+                <p>等待安装完成，这可能需要几分钟。</p>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 如果遇到权限错误：</h4>
+                    <p>在命令前加上 <strong>sudo</strong>：</p>
+                    <div class="code-block">
+                        sudo npm install -g openclaw<br>
+                        # 然后输入你的开机密码
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 4：验证安装</h3>
+                <p>检查 OpenClaw 是否安装成功：</p>
+                <div class="code-block">
+                    # 运行以下命令：<br>
+                    openclaw --version<br>
+                    openclaw --help
+                </div>
+                <p>如果看到版本信息和帮助文档，说明安装成功！</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 5：启动 OpenClaw</h3>
+                <p>启动 OpenClaw Gateway：</p>
+                <div class="code-block">
+                    # 启动服务：<br>
+                    openclaw gateway start<br><br>
+                    # 检查状态：<br>
+                    openclaw gateway status
+                </div>
+                <p>服务启动后，可以在浏览器中访问：http://localhost:3000</p>
+            </div>
+            
+            <!-- DeepSeek接入教学 -->
+            <div class="step">
+                <h3>步骤 6：接入 DeepSeek AI 引擎（重要！）</h3>
+                <p>安装完成后，需要配置AI模型才能使用：</p>
+                
+                <div class="code-block">
+                    # 1. 注册 DeepSeek 账号<br>
+                    访问：https://platform.deepseek.com<br>
+                    点击"Sign up"注册，使用邮箱或手机号
+                </div>
+                
+                <div class="code-block">
+                    # 2. 获取 API Key<br>
+                    登录后，进入"API Keys"页面<br>
+                    点击"Create new API Key"<br>
+                    复制生成的密钥（类似：sk-xxxxxxxxxxxxxxxx）
+                </div>
+                
+                <div class="code-block">
+                    # 3. 配置 OpenClaw 使用 DeepSeek<br>
+                    # 编辑 OpenClaw 配置文件：<br>
+                    nano ~/.openclaw/openclaw.json
+                </div>
+                
+                <div class="code-block">
+                    # 4. 在配置文件中添加以下内容：<br>
+                    {<br>
+                      "models": {<br>
+                        "default": "deepseek/deepseek-chat",<br>
+                        "providers": {<br>
+                          "deepseek": {<br>
+                            "apiKey": "你的API Key",<br>
+                            "baseURL": "https://api.deepseek.com"<br>
+                          }<br>
+                        }<br>
+                      }<br>
+                    }
+                </div>
+                
+                <div class="code-block">
+                    # 5. 保存文件<br>
+                    按 Ctrl + X，然后按 Y，最后按回车
+                </div>
+                
+                <div class="code-block">
+                    # 6. 重启 OpenClaw 服务<br>
+                    openclaw gateway restart
+                </div>
+                
+                <div class="code-block">
+                    # 7. 测试 AI 功能<br>
+                    访问：http://localhost:3000<br>
+                    开始与 OpenClaw 对话！
+                </div>
+                
+                <div class="permission-note">
+                    <h4>💡 温馨提示：</h4>
+                    <p>• 如果配置文件不存在，先创建：<code>mkdir -p ~/.openclaw</code></p>
+                    <p>• DeepSeek每月有免费额度，足够个人使用</p>
+                    <p>• 如果遇到问题，检查API Key是否正确</p>
+                </div>
+            </div>
+            
+            <button class="back-btn" data-action="back">返回选择系统</button>
+        </div>
+        
+        <!-- Linux 安装指南 -->
+        <div id="linux-instructions" class="instructions">
+            <h2>Linux 系统安装指南</h2>
+            
+            <div class="step">
+                <h3>步骤 1：更新系统包管理器</h3>
+                <p>首先更新你的系统包管理器：</p>
+                <div class="code-block">
+                    # Ubuntu/Debian：<br>
+                    sudo apt update && sudo apt upgrade -y<br><br>
+                    # CentOS/RHEL/Fedora：<br>
+                    sudo yum update -y<br>
+                    # 或<br>
+                    sudo dnf update -y
+                </div>
+                <p>输入你的用户密码完成更新。</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 2：安装 Node.js</h3>
+                <p>根据你的Linux发行版安装Node.js：</p>
+                
+                <div class="code-block">
+                    # Ubuntu/Debian（推荐方法）：<br>
+                    curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -<br>
+                    sudo apt install -y nodejs<br><br>
+                    # CentOS/RHEL：<br>
+                    curl -fsSL https://rpm.nodesource.com/setup_18.x | sudo bash -<br>
+                    sudo yum install -y nodejs<br><br>
+                    # Fedora：<br>
+                    sudo dnf install -y nodejs
+                </div>
+                
+                <div class="code-block">
+                    # 验证安装：<br>
+                    node --version<br>
+                    npm --version
+                </div>
+                <p>应该显示类似：v18.x.x 和 9.x.x</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 3：安装 OpenClaw</h3>
+                <p>使用 npm 全局安装 OpenClaw：</p>
+                <div class="code-block">
+                    # 使用 sudo 安装（需要管理员权限）：<br>
+                    sudo npm install -g openclaw
+                </div>
+                <p>等待安装完成，输入你的用户密码。</p>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 权限替代方案：</h4>
+                    <p>如果不希望使用sudo，可以配置npm使用用户目录：</p>
+                    <div class="code-block">
+                        # 配置npm使用用户目录<br>
+                        mkdir ~/.npm-global<br>
+                        npm config set prefix '~/.npm-global'<br>
+                        echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc<br>
+                        source ~/.bashrc<br><br>
+                        # 然后无需sudo安装：<br>
+                        npm install -g openclaw
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 4：验证安装</h3>
+                <p>检查 OpenClaw 是否安装成功：</p>
+                <div class="code-block">
+                    # 运行以下命令：<br>
+                    openclaw --version<br>
+                    openclaw --help
+                </div>
+                <p>如果看到版本信息和帮助文档，说明安装成功！</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 5：启动 OpenClaw</h3>
+                <p>启动 OpenClaw Gateway：</p>
+                <div class="code-block">
+                    # 启动服务：<br>
+                    openclaw gateway start<br><br>
+                    # 检查状态：<br>
+                    openclaw gateway status
+                </div>
+                <p>服务启动后，可以在浏览器中访问：http://localhost:3000</p>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 防火墙设置：</h4>
+                    <p>如果无法访问 localhost:3000，可能需要配置防火墙：</p>
+                    <div class="code-block">
+                        # Ubuntu/Debian：<br>
+                        sudo ufw allow 3000<br><br>
+                        # CentOS/RHEL/Fedora：<br>
+                        sudo firewall-cmd --permanent --add-port=3000/tcp<br>
+                        sudo firewall-cmd --reload
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DeepSeek接入教学 -->
+            <div class="step">
+                <h3>步骤 6：接入 DeepSeek AI 引擎（重要！）</h3>
+                <p>安装完成后，需要配置AI模型才能使用：</p>
+                
+                <div class="code-block">
+                    # 1. 注册 DeepSeek 账号<br>
+                    访问：https://platform.deepseek.com<br>
+                    点击"Sign up"注册，使用邮箱或手机号
+                </div>
+                
+                <div class="code-block">
+                    # 2. 获取 API Key<br>
+                    登录后，进入"API Keys"页面<br>
+                    点击"Create new API Key"<br>
+                    复制生成的密钥（类似：sk-xxxxxxxxxxxxxxxx）
+                </div>
+                
+                <div class="code-block">
+                    # 3. 配置 OpenClaw 使用 DeepSeek<br>
+                    # 编辑 OpenClaw 配置文件：<br>
+                    nano ~/.openclaw/openclaw.json
+                </div>
+                
+                <div class="code-block">
+                    # 4. 在配置文件中添加以下内容：<br>
+                    {<br>
+                      "models": {<br>
+                        "default": "deepseek/deepseek-chat",<br>
+                        "providers": {<br>
+                          "deepseek": {<br>
+                            "apiKey": "你的API Key",<br>
+                            "baseURL": "https://api.deepseek.com"<br>
+                          }<br>
+                        }<br>
+                      }<br>
+                    }
+                </div>
+                
+                <div class="code-block">
+                    # 5. 保存文件<br>
+                    按 Ctrl + X，然后按 Y，最后按回车
+                </div>
+                
+                <div class="code-block">
+                    # 6. 重启 OpenClaw 服务<br>
+                    openclaw gateway restart
+                </div>
+                
+                <div class="code-block">
+                    # 7. 测试 AI 功能<br>
+                    访问：http://localhost:3000<br>
+                    开始与 OpenClaw 对话！
+                </div>
+                
+                <div class="permission-note">
+                    <h4>💡 配置提示：</h4>
+                    <p>• 如果使用systemd服务，重启命令：<code>sudo systemctl restart openclaw</code></p>
+                    <p>• DeepSeek API完全免费，每月有充足额度</p>
+                    <p>• 确保网络可以访问 api.deepseek.com</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 7：设置开机自启动（可选）</h3>
+                <p>如果你希望OpenClaw开机自动启动：</p>
+                <div class="code-block">
+                    # 创建systemd服务（Systemd系统）：<br>
+                    sudo nano /etc/systemd/system/openclaw.service<br><br>
+                    # 添加以下内容：<br>
+                    [Unit]<br>
+                    Description=OpenClaw Gateway Service<br>
+                    After=network.target<br><br>
+                    [Service]<br>
+                    Type=simple<br>
+                    User=你的用户名<br>
+                    ExecStart=/usr/bin/openclaw gateway start<br>
+                    Restart=on-failure<br><br>
+                    [Install]<br>
+                    WantedBy=multi-user.target<br><br>
+                    # 启用服务：<br>
+                    sudo systemctl enable openclaw<br>
+                    sudo systemctl start openclaw
+                </div>
+            </div>
+            
+            <button class="back-btn" data-action="back">返回选择系统</button>
+        </div>
+        
+        <!-- 打赏赞助部分 - 已添加支付宝收款码 -->
+        <div class="donation-section">
+            <h2>❤️ 支持这个项目</h2>
+            <p>如果这个指南对你有帮助，请考虑支持我们继续维护和更新！</p>
+            
+            <div class="donation-content">
+                <div class="donation-method">
+                    <div class="donation-icon">💰</div>
+                    <h3>微信赞赏</h3>
+                    <p>扫描二维码，直接微信转账支持</p>
+                    <div class="qrcode-container">
+                        <img src="https://via.placeholder.com/250x250/4CAF50/FFFFFF?text=微信收款码" alt="微信收款码">
+                        <div class="qrcode-hint">（等待添加微信收款码）</div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 10px;">
+                        长按识别二维码，支持任意金额
+                    </p>
+                    <button class="donate-btn" data-action="wechat">微信支持</button>
+                </div>
+                
+                <div class="donation-method">
+                    <div class="donation-icon">💳</div>
+                    <h3>支付宝</h3>
+                    <p>支付宝扫码，支持我们的工作</p>
+                    <div class="qrcode-container">
+                        <img src="alipay-qrcode-small.jpg" alt="支付宝收款码">
+                        <div class="qrcode-hint">长按识别二维码</div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 10px;">
+                        支持金额：5元、10元、20元或任意金额
+                    </p>
+                    <button class="donate-btn" data-action="alipay">支付宝支持</button>
+                </div>
+                
+                <div class="donation-method">
+                    <div class="donation-icon">☕️</div>
+                    <h3>请我喝咖啡</h3>
+                    <p>一杯咖啡，一份鼓励</p>
+                    <div class="qrcode-container">
+                        <img src="https://via.placeholder.com/250x250/FF9800/FFFFFF?text=咖啡赞助" alt="咖啡赞助">
+                        <div class="qrcode-hint">支持金额：5元、10元、20元</div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 10px;">
+                        你的支持让我们能持续更新
+                    </p>
+                    <button class="donate-btn" data-action="coffee">请喝咖啡</button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                <h3 style="color: #333; margin-bottom: 10px;">你的支持将用于：</h3>
+                <ul style="text-align: left; display: inline-block; color: #555;">
+                    <li>✅ 持续更新和维护这个指南</li>
+                    <li>✅ 添加更多系统和功能教程</li>
+                    <li>✅ 制作视频教程和图文指南</li>
+                    <li>✅ 回答用户问题和提供支持</li>
+                    <li>✅ 购买测试设备和软件</li>
+                    <li>✅ 保持网站永久免费开放</li>
+                </ul>
+            </div>
+            
+            <p style="margin-top: 20px; font-style: italic; color: #666;">
+                感谢每一位支持者的鼓励！你们的支持让我们能做得更好！ ❤️
+            </p>
+            
+            <div style="margin-top: 15px; padding: 15px; background: #e8f5e9; border-radius: 8px; border-left: 4px solid #4CAF50;">
+                <h4 style="color: #2e7d32; margin-bottom: 8px;">💡 温馨提示：</h4>
+                <p style="color: #555; margin: 0; font-size: 0.95rem;">
+                    1. 支持金额完全自愿，多少都是一份心意<br>
+                    2. 所有支持者将获得优先技术支持<br>
+                    3. 大额支持者可获得个性化感谢<br>
+                    4. 网站将永久保持免费，支持只是鼓励
+                </p>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>© 2026 OpenClaw 安装指南 | 最后更新：2026年3月8日</p>
+            <p>需要帮助？问题反馈？欢迎在GitHub提交Issue</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                本指南基于亲身安装经验编写，持续更新中 | 
+                <a href="https://github.com/你的用户名/openclaw-install-guide" style="color: white; text-decoration: underline;">
+                    查看GitHub仓库
+                </a>
+            </p>
+            <p style="margin-top: 5px; font-size: 0.85rem; opacity: 0.7;">
+                特别感谢所有支持者的鼓励！ ❤️
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 修复的JavaScript代码 - 确保所有按钮都能正常工作
+        
+        // 等待DOM完全加载
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing OpenClaw安装指南网站...');
+            
+            // 1. 终端标签切换功能
+            const terminalTabs = document.querySelectorAll('.terminal-tab');
+            terminalTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    showTerminalTab(tabId);
+                });
+            });
+            
+            // 2. 系统卡片点击功能
+            const systemCards = document.querySelectorAll('.system-card');
+            systemCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const system = this.getAttribute('data-system');
+                    showInstructions(system);
+                });
+            });
+            
+            // 3. 选择按钮点击功能
+            const selectButtons = document.querySelectorAll('.select-btn');
+            selectButtons.forEach(button => {
+                button.addEventListener('click', function(event) {
+                    event.stopPropagation(); // 防止事件冒泡
+                    const system = this.getAttribute('data-system');
+                    showInstructions(system);
+                });
+            });
+            
+            // 4. 返回按钮功能
+            const backButtons = document.querySelectorAll('.back-btn');
+            backButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    showSelection();
+                });
+            });
+            
+            // 5. 打赏按钮功能
+            const donateButtons = document.querySelectorAll('.donate-btn');
+            donateButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    handleDonation(action);
+                });
+            });
+            
+            // 6. 代码复制功能
+            document.querySelectorAll('.code-block').forEach(block => {
+                // 移除可能已存在的复制按钮
+                const existingBtn = block.querySelector('.copy-btn');
+                if (existingBtn) existingBtn.remove();
+                
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-btn';
+                copyBtn.textContent = '复制';
+                copyBtn.onclick = function() {
+                    // 获取代码文本，排除按钮文本
+                    let code = block.innerText;
+                    code = code.replace('复制', '').trim();
+                    
+                    // 使用现代Clipboard API
+                    navigator.clipboard.writeText(code).then(() => {
+                        copyBtn.textContent = '已复制!';
+                        copyBtn.style.background = '#28a745';
+                        setTimeout(() => {
+                            copyBtn.textContent = '复制';
+                            copyBtn.style.background = '#444';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                        copyBtn.textContent = '复制失败';
+                        copyBtn.style.background = '#dc3545';
+                        setTimeout(() => {
+                            copyBtn.textContent = '复制';
+                            copyBtn.style.background = '#444';
+                        }, 2000);
+                    });
+                };
+                block.appendChild(copyBtn);
+            });
+            
+            // 7. 初始隐藏所有指南
+            document.querySelectorAll('.instructions').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            console.log('网站初始化完成！所有功能已就绪。');
+        });
+        
+        // 终端标签切换函数
+        function showTerminalTab(tabId) {
+            console.log('切换到终端标签:', tabId);
+            
+            // 移除所有active类
+            document.querySelectorAll('.terminal-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.terminal-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 激活选中的标签和内容
+            const activeTab = document.querySelector(`.terminal-tab[data-tab="${tabId}"]`);
+            const activeContent = document.getElementById(tabId);
+            
+            if (activeTab) activeTab.classList.add('active');
+            if (activeContent) activeContent.classList.add('active');
+        }
+        
+        // 显示系统安装指南
+        function showInstructions(system) {
+            console.log('显示系统安装指南:', system);
+            
+            // 隐藏所有指南
+            document.querySelectorAll('.instructions').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // 显示选中的指南
+            const target = document.getElementById(system + '-instructions');
+            if (target) {
+                target.classList.add('active');
+                
+                // 滚动到指南区域
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+        
+        // 返回系统选择
+        function showSelection() {
+            console.log('返回系统选择页面');
+            
+            // 隐藏所有指南
+            document.querySelectorAll('.instructions').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // 滚动回顶部
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // 处理打赏按钮点击
+        function handleDonation(action) {
+            console.log('打赏按钮点击:', action);
+            
+            let message = '';
+            let title = '';
+            
+            switch(action) {
+                case 'wechat':
+                    title = '微信赞赏';
+                    message = '感谢你的微信支持！\n\n请长按识别二维码，支持任意金额。\n\n你的支持将帮助我们持续更新这个指南！';
+                    break;
+                case 'alipay':
+                    title = '支付宝支持';
+                    message = '感谢你的支付宝支持！\n\n请长按识别二维码，支持5元、10元、20元或任意金额。\n\n你的每一份支持都是对我们的鼓励！';
+                    break;
+                case 'coffee':
+                    title = '请喝咖啡';
+                    message = '感谢你的咖啡支持！\n\n一杯咖啡，一份鼓励。\n\n你的支持让我们能持续更新和维护这个指南！';
+                    break;
+                default:
+                    title = '感谢支持';
+                    message = '感谢你的支持！\n\n你的鼓励是我们前进的动力！';
+            }
+            
+            alert(`${title}\n\n${message}\n\n❤️ 再次感谢！`);
+        }
+        
+        // 自动检测用户系统（可选功能）
+        function detectSystem() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            
+            if (userAgent.indexOf('win') !== -1) {
+                return 'windows';
+            } else if (userAgent.indexOf('mac') !== -1) {
+                return 'mac';
+            } else if (userAgent.indexOf('linux') !== -1) {
+                return 'linux';
+            }
+            return null;
+        }
+        
+        // 页面加载时可选：自动检测并提示
+        window.addEventListener('load', function() {
+            const detectedSystem = detectSystem();
+            if (detectedSystem) {
+                console.log('检测到用户系统:', detectedSystem);
+                // 可以在这里添加自动跳转或提示
+                // 例如：显示"检测到你是{system}用户，点击这里快速查看"
+            }
+        });
+        
+        // 错误处理
+        window.addEventListener('error', function(e) {
+            console.error('JavaScript错误:', e.message, '位于', e.filename, '第', e.lineno, '行');
+        });
+        
+        // 控制台欢迎信息
+        console.log('==========================================');
+        console.log('欢迎使用 OpenClaw 安装指南网站！');
+        console.log('网站功能已全部就绪，祝你使用愉快！');
+        console.log('如有问题，请查看控制台错误信息。');
+        console.log('==========================================');
+    </script>
+</body>
+</html>
