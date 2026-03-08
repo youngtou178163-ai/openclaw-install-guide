@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw 安装指南 - 选择你的系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* 终端教学部分 */
+        .terminal-guide {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .terminal-guide h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .terminal-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .terminal-tab {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .terminal-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .terminal-content {
+            display: none;
+        }
+        
+        .terminal-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .permission-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        
+        .permission-note h4 {
+            margin-bottom: 10px;
+            color: #856404;
+        }
+        
+        /* 系统选择部分 */
+        .system-selection {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        
+        .system-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .system-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        .system-card.windows {
+            border-top: 5px solid #0078d7;
+        }
+        
+        .system-card.mac {
+            border-top: 5px solid #000000;
+        }
+        
+        .system-card.linux {
+            border-top: 5px solid #f1502f;
+        }
+        
+        .system-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .system-card h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .system-card p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .select-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .select-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 安装指南部分 */
+        .instructions {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .instructions.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .instructions h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .step {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .step p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-block .copy-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .code-block .copy-btn:hover {
+            background: #667eea;
+        }
+        
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            opacity: 0.8;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .system-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .system-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>OpenClaw 安装指南</h1>
+            <p>从零开始，手把手教你安装 OpenClaw</p>
+        </header>
+        
+        <!-- 终端使用教学 -->
+        <div class="terminal-guide">
+            <h2>📟 终端使用教学（新手必读）</h2>
+            <p>在开始安装之前，你需要了解如何打开和使用终端（命令行工具）。</p>
+            
+            <div class="terminal-tabs">
+                <div class="terminal-tab active" onclick="showTerminalTab('windows-terminal')">Windows 终端</div>
+                <div class="terminal-tab" onclick="showTerminalTab('mac-terminal')">macOS 终端</div>
+                <div class="terminal-tab" onclick="showTerminalTab('linux-terminal')">Linux 终端</div>
+            </div>
+            
+            <!-- Windows 终端教学 -->
+            <div id="windows-terminal" class="terminal-content active">
+                <div class="step">
+                    <h3>方法1：命令提示符（CMD）</h3>
+                    <p>1. 按 <strong>Win + R</strong> 键</p>
+                    <p>2. 输入 <strong>cmd</strong> 然后按回车</p>
+                    <p>3. 会出现一个黑色窗口，这就是终端</p>
+                    
+                    <div class="code-block">
+                        # 在CMD中，你可以输入命令，比如：<br>
+                        dir          # 查看当前目录文件<br>
+                        cd Desktop   # 进入桌面目录<br>
+                        node --version  # 检查Node.js版本
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <h3>方法2：PowerShell（推荐）</h3>
+                    <p>1. 按 <strong>Win + X</strong> 键</p>
+                    <p>2. 选择 <strong>Windows PowerShell</strong></p>
+                    <p>3. PowerShell功能更强大，推荐使用</p>
+                    
+                    <div class="code-block">
+                        # PowerShell命令示例：<br>
+                        Get-ChildItem    # 查看文件（相当于dir）<br>
+                        Set-Location Desktop  # 进入桌面目录<br>
+                        node --version   # 检查Node.js版本
+                    </div>
+                </div>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 权限问题注意：</h4>
+                    <p>如果遇到"权限被拒绝"的错误，可能需要以管理员身份运行：</p>
+                    <p>1. 右键点击"命令提示符"或"PowerShell"</p>
+                    <p>2. 选择"以管理员身份运行"</p>
+                    <p>3. 可能会要求输入开机密码或确认</p>
+                </div>
+            </div>
+            
+            <!-- macOS 终端教学 -->
+            <div id="mac-terminal" class="terminal-content">
+                <div class="step">
+                    <h3>打开终端</h3>
+                    <p>1. 按 <strong>Command + 空格键</strong></p>
+                    <p>2. 输入 <strong>终端</strong> 或 <strong>Terminal</strong></p>
+                    <p>3. 按回车打开</p>
+                    
+                    <div class="code-block">
+                        # 终端基本命令：<br>
+                        ls          # 查看当前目录文件<br>
+                        cd ~/Desktop  # 进入桌面目录<br>
+                        pwd         # 显示当前目录路径<br>
+                        node --version  # 检查Node.js版本
+                    </div>
+                </div>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 权限问题注意：</h4>
+                    <p>在macOS中，某些命令需要管理员权限：</p>
+                    <p>1. 在命令前加上 <strong>sudo</strong></p>
+                    <p>2. 系统会要求输入你的开机密码</p>
+                    <p>3. 输入密码时不会显示字符（正常现象）</p>
+                    <div class="code-block">
+                        # 示例：需要管理员权限的命令<br>
+                        sudo npm install -g openclaw<br><br>
+                        # 输入命令后，会提示：<br>
+                        Password: [在这里输入你的开机密码]
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Linux 终端教学 -->
+            <div id="linux-terminal" class="terminal-content">
+                <div class="step">
+                    <h3>打开终端</h3>
+                    <p>根据不同的Linux发行版：</p>
+                    <p><strong>Ubuntu/Debian：</strong> Ctrl + Alt + T</p>
+                    <p><strong>CentOS/Fedora：</strong> 应用程序 → 系统工具 → 终端</p>
+                    <p><strong>通用方法：</strong> 按Alt + F2，输入"gnome-terminal"或"konsole"</p>
+                    
+                    <div class="code-block">
+                        # Linux终端基本命令：<br>
+                        ls -la        # 详细查看文件<br>
+                        cd ~/Desktop  # 进入桌面目录<br>
+                        pwd           # 显示当前路径<br>
+                        sudo apt update  # 更新软件包（需要sudo）
+                    </div>
+                </div>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 权限问题注意：</h4>
+                    <p>Linux中很多系统操作需要root权限：</p>
+                    <p>1. 使用 <strong>sudo</strong> 命令前缀</p>
+                    <p>2. 输入你的用户密码（不会显示字符）</p>
+                    <p>3. 或者切换到root用户：<strong>su -</strong></p>
+                    <div class="code-block">
+                        # 需要管理员权限的示例：<br>
+                        sudo apt install nodejs  # 安装Node.js<br>
+                        sudo npm install -g openclaw  # 安装OpenClaw<br><br>
+                        # 切换到root用户：<br>
+                        su -<br>
+                        # 输入root密码（如果设置了）
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px; font-style: italic;">💡 提示：掌握了终端使用后，下面的安装过程就会顺利很多！</p>
+        </div>
+        
+        <!-- 系统选择 -->
+        <div class="system-selection">
+            <div class="system-card windows" onclick="showInstructions('windows')">
+                <div class="system-icon">🪟</div>
+                <h2>Windows 系统</h2>
+                <p>适用于 Windows 10/11 用户</p>
+                <button class="select-btn">选择 Windows</button>
+            </div>
+            
+            <div class="system-card mac" onclick="showInstructions('mac')">
+                <div class="system-icon">🍎</div>
+                <h2>macOS 系统</h2>
+                <p>适用于 macOS 用户</p>
+                <button class="select-btn">选择 macOS</button>
+            </div>
+            
+            <div class="system-card linux" onclick="showInstructions('linux')">
+                <div class="system-icon">🐧</div>
+                <h2>Linux 系统</h2>
+                <p>适用于 Ubuntu/CentOS 等</p>
+                <button class="select-btn">选择 Linux</button>
+            </div>
+        </div>
+        
+        <!-- Windows 安装指南 -->
+        <div id="windows-instructions" class="instructions">
+            <h2>Windows 系统安装指南</h2>
+            
+            <div class="step">
+                <h3>步骤 1：安装 Node.js</h3>
+                <p>OpenClaw 需要 Node.js 运行环境：</p>
+                <div class="code-block">
+                    1. 访问 https://nodejs.org/<br>
+                    2. 下载 <strong>LTS 版本</strong>（推荐 18.x 或 20.x）<br>
+                    3. 运行安装程序，一路点击"下一步"<br>
+                    4. 安装完成后，验证安装：
+                </div>
+                <div class="code-block">
+                    # 打开 PowerShell（管理员身份）<br>
+                    node --version<br>
+                    npm --version
+                </div>
+                <p>应该显示类似：v18.17.0 和 9.6.7</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 2：安装 OpenClaw</h3>
+                <p>使用 npm 全局安装 OpenClaw：</p>
+                <div class="code-block">
+                    # 在 PowerShell 中运行：<br>
+                    npm install -g openclaw
+                </div>
+                <p>等待安装完成，这可能需要几分钟。</p>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 如果遇到权限错误：</h4>
+                    <p>1. 右键点击 PowerShell，选择"以管理员身份运行"</p>
+                    <p>2. 或者使用以下命令修复权限：</p>
+                    <div class="code-block">
+                        Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 3：验证安装</h3>
+                <p>检查 OpenClaw 是否安装成功：</p>
+                <div class="code-block">
+                    # 运行以下命令：<br>
+                    openclaw --version<br>
+                    openclaw --help
+                </div>
+                <p>如果看到版本信息和帮助文档，说明安装成功！</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 4：启动 OpenClaw</h3>
+                <p>启动 OpenClaw Gateway：</p>
+                <div class="code-block">
+                    # 启动服务：<br>
+                    openclaw gateway start<br><br>
+                    # 检查状态：<br>
+                    openclaw gateway status
+                </div>
+                <p>服务启动后，可以在浏览器中访问：http://localhost:3000</p>
+            </div>
+            
+            <button class="back-btn" onclick="showSelection()">返回选择系统</button>
+        </div>
+        
+        <!-- macOS 安装指南 -->
+        <div id="mac-instructions" class="instructions">
+            <h2>macOS 系统安装指南</h2>
+            
+            <div class="step">
+                <h3>步骤 1：安装 Homebrew（推荐）</h3>
+                <p>Homebrew 是 macOS 的包管理器，让安装更简单：</p>
+                <div class="code-block">
+                    # 打开终端（Terminal）<br>
+                    # 安装 Homebrew：<br>
+                    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+                </div>
+                <p>按照提示完成安装。如果要求输入密码，输入你的开机密码。</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 2：安装 Node.js</h3>
+                <p>使用 Homebrew 安装 Node.js：</p>
+                <div class="code-block">
+                    # 安装 Node.js：<br>
+                    brew install node<br><br>
+                    # 验证安装：<br>
+                    node --version<br>
+                    npm --version
+                </div>
+                <p>应该显示类似：v18.17.0 和 9.6.7</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 3：安装 OpenClaw</h3>
+                <p>使用 npm 全局安装 OpenClaw：</p>
+                <div class="code-block">
+                    # 在终端中运行：<br>
+                    npm install -g openclaw
+                </div>
+                <p>等待安装完成，这可能需要几分钟。</p>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 如果遇到权限错误：</h4>
+                    <p>在命令前加上 <strong>sudo</strong>：</p>
+                    <div class="code-block">
+                        sudo npm install -g openclaw<br>
+                        # 然后输入你的开机密码
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 4：验证安装</h3>
+                <p>检查 OpenClaw 是否安装成功：</p>
+                <div class="code-block">
+                    # 运行以下命令：<br>
+                    openclaw --version<br>
+                    openclaw --help
+                </div>
+                <p>如果看到版本信息和帮助文档，说明安装成功！</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 5：启动 OpenClaw</h3>
+                <p>启动 OpenClaw Gateway：</p>
+                <div class="code-block">
+                    # 启动服务：<br>
+                    openclaw gateway start<br><br>
+                    # 检查状态：<br>
+                    openclaw gateway status
+                </div>
+                <p>服务启动后，可以在浏览器中访问：http://localhost:3000</p>
+            </div>
+            
+            <button class="back-btn" onclick="showSelection()">返回选择系统</button>
+        </div>
+        
+        <!-- Linux 安装指南 -->
+        <div id="linux-instructions" class="instructions">
+            <h2>Linux 系统安装指南</h2>
+            
+            <div class="step">
+                <h3>步骤 1：更新系统包管理器</h3>
+                <p>首先更新你的系统包管理器：</p>
+                <div class="code-block">
+                    # Ubuntu/Debian：<br>
+                    sudo apt update && sudo apt upgrade -y<br><br>
+                    # CentOS/RHEL/Fedora：<br>
+                    sudo yum update -y<br>
+                    # 或<br>
+                    sudo dnf update -y
+                </div>
+                <p>输入你的用户密码完成更新。</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 2：安装 Node.js</h3>
+                <p>根据你的Linux发行版安装Node.js：</p>
+                
+                <div class="code-block">
+                    # Ubuntu/Debian（推荐方法）：<br>
+                    curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -<br>
+                    sudo apt install -y nodejs<br><br>
+                    # CentOS/RHEL：<br>
+                    curl -fsSL https://rpm.nodesource.com/setup_18.x | sudo bash -<br>
+                    sudo yum install -y nodejs<br><br>
+                    # Fedora：<br>
+                    sudo dnf install -y nodejs
+                </div>
+                
+                <div class="code-block">
+                    # 验证安装：<br>
+                    node --version<br>
+                    npm --version
+                </div>
+                <p>应该显示类似：v18.x.x 和 9.x.x</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 3：安装 OpenClaw</h3>
+                <p>使用 npm 全局安装 OpenClaw：</p>
+                <div class="code-block">
+                    # 使用 sudo 安装（需要管理员权限）：<br>
+                    sudo npm install -g openclaw
+                </div>
+                <p>等待安装完成，输入你的用户密码。</p>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 权限替代方案：</h4>
+                    <p>如果不希望使用sudo，可以配置npm使用用户目录：</p>
+                    <div class="code-block">
+                        # 配置npm使用用户目录<br>
+                        mkdir ~/.npm-global<br>
+                        npm config set prefix '~/.npm-global'<br>
+                        echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc<br>
+                        source ~/.bashrc<br><br>
+                        # 然后无需sudo安装：<br>
+                        npm install -g openclaw
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 4：验证安装</h3>
+                <p>检查 OpenClaw 是否安装成功：</p>
+                <div class="code-block">
+                    # 运行以下命令：<br>
+                    openclaw --version<br>
+                    openclaw --help
+                </div>
+                <p>如果看到版本信息和帮助文档，说明安装成功！</p>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 5：启动 OpenClaw</h3>
+                <p>启动 OpenClaw Gateway：</p>
+                <div class="code-block">
+                    # 启动服务：<br>
+                    openclaw gateway start<br><br>
+                    # 检查状态：<br>
+                    openclaw gateway status
+                </div>
+                <p>服务启动后，可以在浏览器中访问：http://localhost:3000</p>
+                
+                <div class="permission-note">
+                    <h4>⚠️ 防火墙设置：</h4>
+                    <p>如果无法访问 localhost:3000，可能需要配置防火墙：</p>
+                    <div class="code-block">
+                        # Ubuntu/Debian：<br>
+                        sudo ufw allow 3000<br><br>
+                        # CentOS/RHEL/Fedora：<br>
+                        sudo firewall-cmd --permanent --add-port=3000/tcp<br>
+                        sudo firewall-cmd --reload
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>步骤 6：设置开机自启动（可选）</h3>
+                <p>如果你希望OpenClaw开机自动启动：</p>
+                <div class="code-block">
+                    # 创建systemd服务（Systemd系统）：<br>
+                    sudo nano /etc/systemd/system/openclaw.service<br><br>
+                    # 添加以下内容：<br>
+                    [Unit]<br>
+                    Description=OpenClaw Gateway Service<br>
+                    After=network.target<br><br>
+                    [Service]<br>
+                    Type=simple<br>
+                    User=你的用户名<br>
+                    ExecStart=/usr/bin/openclaw gateway start<br>
+                    Restart=on-failure<br><br>
+                    [Install]<br>
+                    WantedBy=multi-user.target<br><br>
+                    # 启用服务：<br>
+                    sudo systemctl enable openclaw<br>
+                    sudo systemctl start openclaw
+                </div>
+            </div>
+            
+            <button class="back-btn" onclick="showSelection()">返回选择系统</button>
+        </div>
+        
+        <footer class="footer">
+            <p>© 2026 OpenClaw 安装指南 | 最后更新：2026年3月8日</p>
+            <p>需要帮助？问题反馈？欢迎在GitHub提交Issue</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                本指南基于亲身安装经验编写，持续更新中
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 终端标签切换
+        function showTerminalTab(tabId) {
+            // 移除所有active类
+            document.querySelectorAll('.terminal-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.terminal-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 激活选中的标签和内容
+            document.querySelector(`[onclick="showTerminalTab('${tabId}')"]`).classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+        
+        // 显示系统安装指南
+        function showInstructions(system) {
+            // 隐藏所有指南
+            document.querySelectorAll('.instructions').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // 显示选中的指南
+            document.getElementById(system + '-instructions').classList.add('active');
+            
+            // 滚动到指南区域
+            document.getElementById(system + '-instructions').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        // 返回系统选择
+        function showSelection() {
+            // 隐藏所有指南
+            document.querySelectorAll('.instructions').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // 滚动回顶部
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // 代码复制功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有代码块添加复制按钮
+            document.querySelectorAll('.code-block').forEach(block => {
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-btn';
+                copyBtn.textContent = '复制';
+                copyBtn.onclick = function() {
+                    const code = block.textContent.replace('复制', '').trim();
+                    navigator.clipboard.writeText(code).then(() => {
+                        copyBtn.textContent = '已复制!';
+                        setTimeout(() => {
+                            copyBtn.textContent = '复制';
+                        }, 2000);
+                    });
+                };
+                block.appendChild(copyBtn);
+            });
+            
+            // 初始隐藏指南
+            document.querySelectorAll('.instructions').forEach(el => {
+                el.classList.remove('active');
+            });
+        });
+        
+        // 自动检测用户系统（可选功能）
+        function detectSystem() {
+            const userAgent = navigator.userAgent;
+            
+            if (userAgent.indexOf('Win') !== -1) {
+                return 'windows';
+            } else if (userAgent.indexOf('Mac') !== -1) {
+                return 'mac';
+            } else if (userAgent.indexOf('Linux') !== -1) {
+                return 'linux';
+            }
+            return null;
+        }
+        
+        // 页面加载时显示检测结果（可选）
+        window.addEventListener('load', function() {
+            const detectedSystem = detectSystem();
+            if (detectedSystem) {
+                console.log(`检测到系统: ${detectedSystem}`);
+                // 可以在这里添加自动跳转或提示
+            }
+        });
+    </script>
+</body>
+</html>
